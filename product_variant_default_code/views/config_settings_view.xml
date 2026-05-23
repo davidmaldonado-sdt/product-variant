@@ -1,20 +1,66 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <odoo>
+    <!-- Configuration in General Settings -->
     <record id="view_general_configuration" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.product.variant.default.code</field>
         <field name="model">res.config.settings</field>
-        <field name="inherit_id" ref="base_setup.res_config_settings_view_form" />
+        <field name="inherit_id" ref="product.res_config_settings_view_form" />
         <field name="arch" type="xml">
-            <xpath expr="//block[@id='user_default_rights']" position="after">
-                <block title="Product Variants" id="product_variant_default_code">
+            <xpath expr="//block[@id='product_general_settings']" position="after">
+                <block title="Product Variants Default Code" id="product_variant_default_code_settings">
                     <setting
+                        string="Manual Mask Mode"
                         help="Defines how you want to manage the Variant default. Check this if you want to use Manual Mask. Default: Automask"
                     >
                         <field name="group_product_default_code_manual_mask" />
                     </setting>
                     <setting
+                        string="Prefix as Default Reference"
                         help="Defines the variant 'Reference Prefix' as the default reference (default_code) of the variant."
                     >
                         <field name="prefix_as_default_code" />
+                    </setting>
+                    <setting
+                        string="Code Generation Mask"
+                        help="Define a custom mask for generating variant codes. Available: {PREFIX}, {YEAR}, {YEAR2}, {MONTH}, {DAY}, {SEQ}, {ATTR}, {CATEG}. Example: {PREFIX}-{YEAR2}{MONTH}-{SEQ}"
+                    >
+                        <field name="default_code_mask" placeholder="{PREFIX}-{YEAR2}{MONTH}-{SEQ}"/>
+                    </setting>
+                    <setting
+                        string="Code Separator"
+                        help="Separator character used between code parts (default: -)"
+                    >
+                        <field name="default_code_separator" placeholder="-"/>
+                    </setting>
+                    <setting
+                        string="Sequence Padding"
+                        help="Number of digits for sequential number (e.g., 3 = 001, 002...)"
+                    >
+                        <field name="default_code_seq_padding" placeholder="3"/>
+                    </setting>
+                    <setting
+                        string="Include Year"
+                        help="Include current year in the generated code"
+                    >
+                        <field name="default_code_include_year"/>
+                    </setting>
+                    <setting
+                        string="Include Month"
+                        help="Include current month in the generated code"
+                    >
+                        <field name="default_code_include_month"/>
+                    </setting>
+                    <setting
+                        string="Include Category"
+                        help="Include product category code in the generated code"
+                    >
+                        <field name="default_code_include_category"/>
+                    </setting>
+                    <setting
+                        string="Include Attributes"
+                        help="Include attribute value codes in the generated code"
+                    >
+                        <field name="default_code_include_attributes"/>
                     </setting>
                 </block>
             </xpath>

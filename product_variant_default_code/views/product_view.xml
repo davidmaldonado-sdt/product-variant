@@ -7,9 +7,17 @@
             <field name="default_code" position="after">
                 <field name="code_prefix" invisible="not attribute_line_ids" />
                 <field
-                    name="reference_mask"
-                    placeholder="[attribute3]-[attribute1]"
+                    name="use_sequential_code"
                     invisible="not attribute_line_ids"
+                />
+                <field
+                    name="sequence_padding"
+                    invisible="not attribute_line_ids or not use_sequential_code"
+                />
+                <field
+                    name="reference_mask"
+                    placeholder="[attribute3]-[attribute1] or PREFIX-[SEQ]"
+                    invisible="not attribute_line_ids or use_sequential_code"
                     groups="product_variant_default_code.group_product_default_code_manual_mask"
                 />
             </field>
